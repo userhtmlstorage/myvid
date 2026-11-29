@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hapus Video — MyVid</title>
+    <meta name="description" content="Hapus video secara permanen menggunakan token penghapusan MyVid." />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/theme.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="/" class="brand" aria-label="Beranda MyVid">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </span>
+          <span>MyVid</span>
+        </a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Ganti tema tampilan">
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg id="icon-sun" class="is-hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <span id="theme-label">Mode Gelap</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="card">
+        <div id="delete-form-view">
+          <h1 style="margin: 0 0 8px; font-size: 1.375rem;">Hapus Video Permanen</h1>
+          <p id="delete-video-info" style="margin: 0 0 20px; color: var(--text-muted); font-size: 0.9375rem;">
+            Memeriksa informasi video...
+          </p>
+
+          <form id="delete-form">
+            <div class="field-group">
+              <label class="field-label" for="token-input">Token Penghapusan</label>
+              <input
+                id="token-input"
+                class="input-text"
+                type="text"
+                placeholder="Masukkan token hapus Anda"
+                required
+              />
+            </div>
+
+            <div id="delete-error-box" class="alert alert-error is-hidden" role="alert">
+              <span id="delete-error-text"></span>
+            </div>
+
+            <div class="result-actions">
+              <button id="confirm-delete-btn" class="btn btn-danger" type="submit">
+                Hapus Video Permanen
+              </button>
+              <a id="cancel-delete-link" href="/" class="btn btn-secondary">Batal</a>
+            </div>
+          </form>
+        </div>
+
+        <div id="delete-success-view" class="state-box is-hidden">
+          <h2>Video telah dihapus</h2>
+          <p>Berkas video dan tautannya telah dihapus secara permanen dari server MyVid.</p>
+          <a href="/" class="btn btn-primary">Kembali ke Beranda</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      MyVid · Hosting Video Anonim
+    </footer>
+
+    <script src="/js/delete.js"></script>
+  </body>
+</html>

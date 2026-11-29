@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyVid — Hosting Video Anonim Cepat &amp; Ringan</title>
+    <meta
+      name="description"
+      content="Unggah dan bagikan video MP4 atau MOV hingga 100 MB secara anonim tanpa login di MyVid."
+    />
+    <meta property="og:title" content="MyVid — Hosting Video Anonim Cepat &amp; Ringan" />
+    <meta
+      property="og:description"
+      content="Unggah dan bagikan video MP4 atau MOV hingga 100 MB secara anonim tanpa login di MyVid."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/theme.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="/" class="brand" aria-label="Beranda MyVid">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </span>
+          <span>MyVid</span>
+        </a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Ganti tema tampilan">
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg id="icon-sun" class="is-hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <span id="theme-label">Mode Gelap</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="hero">
+        <h1>Unggah dan bagikan video tanpa login</h1>
+        <p>Hosting video anonim untuk berkas MP4 &amp; MOV maksimal 100 MB.</p>
+      </section>
+
+      <section class="card">
+        <div id="upload-view">
+          <div
+            id="dropzone"
+            class="dropzone"
+            role="button"
+            tabindex="0"
+            aria-label="Pilih atau seret file video MP4 atau MOV"
+          >
+            <input
+              id="file-input"
+              class="file-input"
+              type="file"
+              accept=".mp4,.mov,video/mp4,video/quicktime"
+            />
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </div>
+            <p class="dropzone-title">Seret video ke sini atau klik untuk memilih</p>
+            <p class="dropzone-subtitle">Mendukung format MP4 &amp; MOV · Maksimal 100 MB · Tanpa akun</p>
+            <button id="select-file-btn" class="btn btn-primary" type="button">
+              Pilih Video
+            </button>
+          </div>
+
+          <div id="progress-panel" class="progress-panel is-hidden" aria-live="polite">
+            <div class="progress-header">
+              <span id="progress-filename" class="progress-filename">Mengunggah...</span>
+              <span id="progress-percent" class="progress-percent tabular-nums">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="progress-bar" class="progress-bar"></div>
+            </div>
+            <div class="progress-meta">
+              <span id="progress-bytes" class="tabular-nums">0 MB / 0 MB</span>
+              <button id="cancel-upload-btn" class="btn btn-secondary btn-sm" type="button">
+                Batalkan
+              </button>
+            </div>
+          </div>
+
+          <div id="error-box" class="alert alert-error is-hidden" role="alert">
+            <span id="error-text"></span>
+          </div>
+
+          <div class="warning-box">
+            Video dapat dihapus otomatis jika sudah lama tidak ditonton, simpan link dan token hapus Anda!
+          </div>
+        </div>
+
+        <div id="result-view" class="result-panel is-hidden">
+          <div class="result-header">
+            <h2 class="result-title">Video siap dibagikan</h2>
+            <span id="result-meta" class="result-meta tabular-nums"></span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="share-url-input">Link berbagi video</label>
+            <div class="copy-row">
+              <input id="share-url-input" class="input-text" type="text" readonly />
+              <button class="btn btn-secondary btn-sm copy-btn" type="button" data-copy-target="share-url-input">
+                Salin
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="embed-code-input">Kode embed</label>
+            <div class="copy-row">
+              <textarea id="embed-code-input" class="input-text textarea-code" readonly></textarea>
+              <button class="btn btn-secondary btn-sm copy-btn" type="button" data-copy-target="embed-code-input">
+                Salin
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="delete-url-input">Link penghapusan unik</label>
+            <div class="copy-row">
+              <input id="delete-url-input" class="input-text" type="text" readonly />
+              <button class="btn btn-secondary btn-sm copy-btn" type="button" data-copy-target="delete-url-input">
+                Salin
+              </button>
+            </div>
+            <p class="field-hint">
+              Token hapus Anda: <code id="delete-token-text"></code>
+            </p>
+          </div>
+
+          <div class="warning-box">
+            Video dapat dihapus otomatis jika sudah lama tidak ditonton, simpan link dan token hapus Anda!
+          </div>
+
+          <div class="result-actions">
+            <a id="open-player-link" class="btn btn-primary" href="#">Buka Pemutar Video</a>
+            <button id="upload-another-btn" class="btn btn-secondary" type="button">
+              Unggah Video Lain
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      MyVid · Hosting Video Anonim
+    </footer>
+
+    <script src="/js/app.js"></script>
+  </body>
+</html>

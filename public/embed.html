@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyVid Embed</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #000;
+        overflow: hidden;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+
+      .wrap {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      video {
+        width: 100%;
+        height: 100%;
+        display: block;
+        background: #000;
+      }
+
+      .msg {
+        color: #e5e7eb;
+        font-size: 14px;
+        text-align: center;
+        padding: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="embed-wrap" class="wrap">
+      <video id="embed-video" controls playsinline preload="metadata"></video>
+    </div>
+    <script>
+      (function () {
+        var parts = window.location.pathname.split('/').filter(Boolean);
+        var id = parts[parts.length - 1] || '';
+        var wrap = document.getElementById('embed-wrap');
+        var video = document.getElementById('embed-video');
+
+        function showMessage(text) {
+          var msg = document.createElement('div');
+          msg.className = 'msg';
+          msg.textContent = text;
+          wrap.replaceChildren(msg);
+        }
+
+        if (!id) {
+          showMessage('Video tidak ditemukan.');
+          return;
+        }
+
+        fetch('/api/videos/' + encodeURIComponent(id))
+          .then(function (res) {
+            if (!res.ok) throw new Error('not_found');
+            return res.json();
+          })
+          .then(function (data) {
+            video.src = data.streamUrl;
+          })
+          .catch(function () {
+            showMessage('Video tidak tersedia atau telah dihapus.');
+          });
+      })();
+    </script>
+  </body>
+</html>
